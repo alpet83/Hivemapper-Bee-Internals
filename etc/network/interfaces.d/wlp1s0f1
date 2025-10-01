@@ -1,0 +1,5 @@
+auto wlp1s0f1
+
+iface wlp1s0f1 inet dhcp
+    udhcpc_opts -t 10
+    wpa_supplicant /etc/wpa_supplicant/wpa_supplicant-wlp1s0f1.conf

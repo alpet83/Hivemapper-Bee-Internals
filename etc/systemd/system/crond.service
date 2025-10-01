@@ -1,0 +1,13 @@
+[Unit]
+Description=Regular background program processing daemon
+After=remote-fs.target nss-user-lookup.target
+
+[Service]
+ExecStart=/usr/sbin/crond -b
+IgnoreSIGPIPE=false
+KillMode=process
+Restart=on-failure
+SyslogFacility=crond
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+[Unit]
+Description=WPA supplicant daemon (interface-specific version)
+Requires=sys-subsystem-net-devices-%i.device
+After=sys-subsystem-net-devices-%i.device
+Before=network.target networking.service
+Wants=network.target
+
+# NetworkManager users will probably want the dbus version instead.
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/wpa_supplicant -dd -c/etc/wpa_supplicant/wpa_supplicant-%I.conf -i%I
+ExecStartPost=/usr/sbin/dhcpcd -4 -n %I
+ExecStopPost=/usr/sbin/dhcpcd -k %I
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
