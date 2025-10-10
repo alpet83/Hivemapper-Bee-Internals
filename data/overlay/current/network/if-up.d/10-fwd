@@ -1,0 +1,2 @@
+#!/bin/sh
+/data/sbin/iptables-legacy-restore < /etc/iptables.d/rules.v4
